@@ -1,0 +1,12 @@
+accelerate==1.2.1
+datasets==3.2.0
+deepspeed==0.15.4
+evalplus
+numpy
+peft==0.14.0
+safetensors
+scikit-learn
+scipy
+torch
+transformers==4.45.1
+vllm==0.6.2
