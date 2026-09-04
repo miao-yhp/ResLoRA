@@ -42,30 +42,35 @@ The scripts use Hugging Face identifiers by default:
 
 | Setting | Environment variable | Default |
 | --- | --- | --- |
-| Code / Math | `RESLORA_MODEL_ID` | `meta-llama/Llama-2-7b-chat-hf` |
+| Code / Math | `RESLORA_MODEL_ID` | `meta-llama/Llama-2-7b-hf` |
 | GLUE | `RESLORA_MODEL_ID` | `microsoft/deberta-v3-base` |
 
-`meta-llama/Llama-2-7b-chat-hf` is a gated Hugging Face model; authenticate
+`meta-llama/Llama-2-7b-hf` is a gated Hugging Face model; authenticate
 with `huggingface-cli login` after accepting its model license. Any compatible
 local path or ModelScope snapshot path can be supplied through the same
 `RESLORA_MODEL_ID` variable.
 
 ## Code and Math training
 
-The Code and Math script expects an instruction dataset containing `instruction`
-and `output` fields, with `python` and `metamath` dataset configurations. Set
-the dataset location explicitly rather than relying on a machine-specific path.
+The released Code and Math settings use
+[`fxmeng/pissa-dataset`](https://huggingface.co/datasets/fxmeng/pissa-dataset),
+the dataset released by the PiSSA authors. Its `python` configuration is used
+for Code Generation and its `metamath` configuration is used for Mathematical
+Reasoning. The PiSSA dataset card identifies the corresponding training sources
+as Python-filtered CodeFeedback and MetaMathQA, respectively. The runner expects
+the `instruction` and `output` fields provided by this dataset. A compatible
+local copy can be supplied through the same `RESLORA_DATASET_ID` variable.
 
 ```bash
 python3 scripts/install_reslora_patch.py
 
-RESLORA_DATASET_ID=/path/to/instruction_dataset \
+RESLORA_DATASET_ID=fxmeng/pissa-dataset \
 RESLORA_TASK=python \
 RESLORA_MODE=BI+IA \
 RESLORA_OUTPUT_DIR=outputs/code-reslora \
 bash scripts/run_code_math.sh
 
-RESLORA_DATASET_ID=/path/to/instruction_dataset \
+RESLORA_DATASET_ID=fxmeng/pissa-dataset \
 RESLORA_TASK=metamath \
 RESLORA_MODE=BI+IA \
 RESLORA_OUTPUT_DIR=outputs/math-reslora \
@@ -82,7 +87,7 @@ To merge a trained adapter before generation or benchmark evaluation:
 
 ```bash
 python3 -m reslora.evaluation.merge_adapter \
-  --base-model meta-llama/Llama-2-7b-chat-hf \
+  --base-model meta-llama/Llama-2-7b-hf \
   --adapter outputs/code-reslora/final_adapter \
   --output-dir outputs/code-reslora-merged
 ```

@@ -56,7 +56,7 @@ DORA_PROMPT_WITH_INPUT = (
 @dataclass
 class TrainingArguments(transformers.TrainingArguments):
     # Base model or residual model setting
-    model_name_or_path: Optional[str] = field(default="meta-llama/Llama-2-7b-chat-hf")
+    model_name_or_path: Optional[str] = field(default="meta-llama/Llama-2-7b-hf")
     attn_implementation : Optional[str] = field(default="flash_attention_2")
     # Lora or PiSSA setting
     full_finetune : Optional[bool] = field(default=False)

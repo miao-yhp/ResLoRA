@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Hugging Face preset used in the Code and Math experiments.
-RESLORA_MODEL_ID="${RESLORA_MODEL_ID:-meta-llama/Llama-2-7b-chat-hf}"
+RESLORA_MODEL_ID="${RESLORA_MODEL_ID:-meta-llama/Llama-2-7b-hf}"
 RESLORA_DATASET_ID="${RESLORA_DATASET_ID:?Set RESLORA_DATASET_ID to the instruction dataset path or Hugging Face dataset ID.}"
 RESLORA_TASK="${RESLORA_TASK:-python}"
 RESLORA_OUTPUT_DIR="${RESLORA_OUTPUT_DIR:-outputs/${RESLORA_TASK}-reslora}"
