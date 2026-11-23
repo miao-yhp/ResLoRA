@@ -1,7 +1,29 @@
 # ResLoRA
 
-Official Code, Math, and GLUE implementation for **ResLoRA**. The released
-implementation uses the structured adapter update
+<p align="center">
+  <b>🎉 Accepted to IEEE TPAMI 2026</b><br>
+  <i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i>
+</p>
+
+Official Code, Math, and GLUE implementation for **ResLoRA**, accepted as a
+Regular Paper in IEEE TPAMI.
+
+> **News (2026-11-20):** ResLoRA has been accepted to IEEE TPAMI. The
+> camera-ready version, Early Access link, and DOI will be added here once
+> available.
+
+## Paper
+
+**ResLoRA: Residual Low-Rank Adaptation with Gradient Decoupling for Efficient
+Large Language Model Fine-Tuning**
+
+Minggan Xiao, Panfeng Chen, Hang Gu, Hao Yang, Shiming Chen, Yuquan Li,
+Yong-Jin Liu, Jiebo Luo, and Qi Wang.
+
+Accepted to *IEEE Transactions on Pattern Analysis and Machine Intelligence*,
+2026.
+
+The released implementation uses the structured adapter update
 
 \[
 \Delta W = B P + Q A,
